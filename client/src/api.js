@@ -1,4 +1,4 @@
-const RAW_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const RAW_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 const BASE = RAW_BASE.replace(/\/+$/, "").replace(/\/api\/+$/, "") + "/api";
 
@@ -21,7 +21,7 @@ const headers = {
 const token = getToken();
 
 if (token) {
-headers.Authorization = "Bearer ${token}";
+  headers.Authorization = "Bearer " + token;
 }
 
 const res = await fetch(`${BASE}${path}`, {
