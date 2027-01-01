@@ -24,7 +24,7 @@ if (token) {
 headers.Authorization = "Bearer ${token}";
 }
 
-const res = await fetch("${BASE}${path}", {
+const res = await fetch(`${BASE}${path}`, {
 ...options,
 headers
 });
